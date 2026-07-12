@@ -1,0 +1,129 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>{{ title }} - Fleet Fuel Analytics</title> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"> 
+
+    <style> 
+        :root { 
+            --bg-primary: #FAFAFA; 
+            --bg-secondary: #F0F0F0; 
+            --bg-card: #FFFFFF; 
+            --accent-primary: #F97316; 
+            --accent-hover: #EA580C; 
+            --text-primary: #1F2937; 
+            --text-secondary: #6B7280; 
+            --text-muted: #9CA3AF; 
+            --border-light: #E5E7EB; 
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+
+            --radius-md: 8px; 
+            --radius-lg: 12px; 
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06); 
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08); 
+        } 
+
+        body { 
+            font-family: var(--font-family); 
+            background-color: var(--bg-primary); 
+            color: var(--text-primary); 
+            margin: 0; 
+            padding: 0; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+        } 
+
+        .container { 
+            max-width: 800px; 
+            margin: 40px auto; 
+            padding: 24px; 
+            width: 100%; 
+            box-sizing: border-box; 
+        } 
+
+        .card { 
+            background: var(--bg-card); 
+            padding: 32px; 
+            border-radius: var(--radius-lg); 
+            box-shadow: var(--shadow-sm); 
+            border: 1px solid var(--border-light); 
+        } 
+
+        h1 { 
+            font-size: 28px; 
+            font-weight: 700; 
+            margin: 0 0 16px 0; 
+            color: var(--text-primary); 
+        } 
+
+        p { 
+            color: var(--text-secondary); 
+            margin: 0 0 24px 0; 
+            font-size: 16px; 
+            line-height: 1.6; 
+        } 
+
+        img { 
+            width: 100%; 
+            height: auto; 
+            border-radius: var(--radius-md); 
+            display: block; 
+            margin-bottom: 24px; 
+            border: 1px solid var(--border-light); 
+        } 
+
+        .btn-back { 
+            display: inline-block; 
+            padding: 10px 20px; 
+            background-color: var(--accent-primary); 
+            color: white; 
+            text-decoration: none; 
+            border-radius: var(--radius-md); 
+            font-weight: 500; 
+            transition: all 0.2s ease-in-out; 
+        } 
+
+        .btn-back:hover { 
+            background-color: var(--accent-hover); 
+            box-shadow: var(--shadow-md); 
+            transform: translateY(-2px); 
+        } 
+
+        footer { 
+            text-align: center; 
+            padding: 24px; 
+            background: var(--bg-card); 
+            font-size: 12px; 
+            color: var(--text-muted); 
+            border-top: 1px solid var(--border-light); 
+        } 
+    </style> 
+</head> 
+<body> 
+
+    <div class="container"> 
+        <div class="card"> 
+            <h1>{{ title }}</h1> 
+            <p>{{ description }}</p> 
+            
+            {% if graph %} 
+            <img src="data:image/png;base64,{{ graph }}" alt="{{ title }}"> 
+            {% else %} 
+            <div style="text-align: center; padding: 48px; color: var(--text-muted); background: var(--bg-secondary); border-radius: var(--radius-md);"> 
+                Graph unavailable 
+            </div> 
+            {% endif %} 
+            
+            <a href="/" class="btn-back">← Back to Dashboard</a> 
+        </div> 
+    </div> 
+
+    <footer> 
+        Developed as part of Travel Analytics Study | Simulated Dataset 
+    </footer> 
+
+</body> 
+</html> 

@@ -1,0 +1,1090 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Fleet Operations – Fuel Monitoring System (Coimbatore Region)</title> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"> 
+
+    <style> 
+        /* ============================================ 
+           GLOBAL COLOR & TYPOGRAPHY SYSTEM 
+           ============================================ */ 
+        :root { 
+            /* BACKGROUND COLORS */ 
+            --bg-primary: #FAFAFA; 
+            --bg-secondary: #F0F0F0; 
+            --bg-card: #FFFFFF; 
+
+            /* ACCENT COLORS */ 
+            --accent-primary: #F97316; 
+            --accent-hover: #EA580C; 
+
+            /* TEXT COLORS */ 
+            --text-primary: #1F2937; 
+            --text-secondary: #6B7280; 
+            --text-muted: #9CA3AF; 
+
+            /* BORDER COLORS */ 
+            --border-light: #E5E7EB; 
+
+            /* SEMANTIC COLORS (Error states) */ 
+            --error-color: #DC2626; 
+            --error-background: #FEE2E2; 
+            --success-color: #059669; 
+
+            /* TYPOGRAPHY */ 
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+
+            /* SPACING */ 
+            --spacing-xs: 4px; 
+            --spacing-sm: 8px; 
+            --spacing-md: 16px; 
+            --spacing-lg: 20px; 
+            --spacing-xl: 24px; 
+            --spacing-2xl: 32px; 
+
+            /* BORDER RADIUS */ 
+            --radius-sm: 6px; 
+            --radius-md: 8px; 
+            --radius-lg: 12px; 
+            --radius-xl: 16px; 
+
+            /* SHADOWS */ 
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06); 
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12); 
+        } 
+
+        /* ============================================ 
+           RESET & BASE STYLES 
+           ============================================ */ 
+        * { 
+            box-sizing: border-box; 
+        } 
+
+        body { 
+            font-family: var(--font-family); 
+            background-color: var(--bg-primary); 
+            color: var(--text-primary); 
+            margin: 0; 
+            padding: 0; 
+            min-height: 100vh; 
+            line-height: 1.6; 
+        } 
+
+        /* ============================================ 
+           TYPOGRAPHY - UNIFIED SYSTEM 
+           ============================================ */ 
+        h1, h2, h3, h4, h5, h6 { 
+            font-family: var(--font-family); 
+            color: var(--text-primary); 
+            margin: 0; 
+        } 
+
+        h1 { 
+            font-size: 48px; 
+            font-weight: 700; 
+            line-height: 1.2; 
+            letter-spacing: -0.5px; 
+        } 
+
+        h2 { 
+            font-size: 32px; 
+            font-weight: 700; 
+            line-height: 1.3; 
+            margin-bottom: var(--spacing-md); 
+        } 
+
+        h3 { 
+            font-size: 18px; 
+            font-weight: 600; 
+            line-height: 1.4; 
+            margin-bottom: var(--spacing-sm); 
+        } 
+
+        p { 
+            margin: 0; 
+            color: var(--text-secondary); 
+            font-weight: 400; 
+            line-height: 1.6; 
+        } 
+
+        a { 
+            color: var(--text-primary); 
+            text-decoration: none; 
+            transition: all 0.2s ease-in-out; 
+        } 
+
+        a:hover { 
+            color: var(--accent-primary); 
+        } 
+
+        /* ============================================ 
+           HEADER CONTAINER 
+           ============================================ */ 
+        .header-container { 
+            width: 100%; 
+            padding: var(--spacing-2xl) var(--spacing-lg); 
+            background: var(--bg-card); 
+            border-bottom: 1px solid var(--border-light); 
+            text-align: center; 
+            box-sizing: border-box; 
+            position: relative; 
+        } 
+
+        .header-content { 
+            max-width: 900px; 
+            margin: 0 auto; 
+        } 
+
+        .main-title { 
+            font-family: var(--font-family); 
+            font-size: 48px; 
+            font-weight: 700; 
+            letter-spacing: 1px; 
+            margin: 0 0 var(--spacing-sm) 0; 
+            color: var(--text-primary); 
+        } 
+
+        .sub-title { 
+            font-family: var(--font-family); 
+            font-size: 20px; 
+            font-weight: 400; 
+            color: var(--text-secondary); 
+            margin: 0 0 var(--spacing-md) 0; 
+        } 
+
+        .tagline { 
+            font-size: 14px; 
+            color: var(--text-muted); 
+            margin: 0 0 var(--spacing-lg) 0; 
+            line-height: 1.6; 
+        } 
+
+        .meta-info { 
+            display: flex; 
+            justify-content: center; 
+            gap: var(--spacing-xl); 
+            font-size: 13px; 
+            color: var(--text-secondary); 
+            border-top: 1px solid var(--border-light); 
+            padding-top: var(--spacing-md); 
+        } 
+
+        .header-container button[type="button"], 
+        .btn-theme-toggle { 
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            background: var(--bg-secondary); 
+            border: 1px solid var(--border-light); 
+            color: var(--text-primary); 
+            font-size: 13px; 
+            padding: 6px 12px; 
+            border-radius: var(--radius-md); 
+            font-weight: 500; 
+            cursor: pointer; 
+            transition: all 0.2s ease-in-out; 
+        } 
+
+        .btn-theme-toggle:hover { 
+            background: var(--accent-primary); 
+            color: white; 
+            border-color: var(--accent-primary); 
+        } 
+
+        /* ============================================ 
+           MAIN CONTAINER 
+           ============================================ */ 
+        .container { 
+            max-width: 1440px; 
+            margin: 0 auto; 
+            padding: var(--spacing-2xl) var(--spacing-lg); 
+        } 
+
+        /* ============================================ 
+           FORMS & INPUTS 
+           ============================================ */ 
+        form { 
+            display: flex; 
+            gap: var(--spacing-md); 
+            margin-bottom: var(--spacing-lg); 
+            flex-wrap: wrap; 
+            align-items: flex-end; 
+        } 
+
+        select, 
+        input[type="text"], 
+        input[type="date"] { 
+            padding: var(--spacing-sm) var(--spacing-md); 
+            border-radius: var(--radius-md); 
+            border: 1px solid var(--border-light); 
+            background-color: var(--bg-card); 
+            color: var(--text-primary); 
+            font-family: var(--font-family); 
+            font-size: 14px; 
+            font-weight: 400; 
+            transition: all 0.2s ease-in-out; 
+        } 
+
+        select:focus, 
+        input[type="text"]:focus, 
+        input[type="date"]:focus { 
+            outline: none; 
+            border-color: var(--accent-primary); 
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); 
+        } 
+
+        select { 
+            cursor: pointer; 
+        } 
+
+        input[type="text"]#searchBox { 
+            flex: 1; 
+            min-width: 200px; 
+            position: relative; 
+        } 
+
+        /* ============================================ 
+           BUTTONS - PRIMARY ACTIONS 
+           ============================================ */ 
+        button { 
+            padding: var(--spacing-sm) var(--spacing-lg); 
+            border-radius: var(--radius-md); 
+            border: none; 
+            font-family: var(--font-family); 
+            font-size: 14px; 
+            font-weight: 500; 
+            cursor: pointer; 
+            transition: all 0.2s ease-in-out; 
+        } 
+
+        /* Primary Button (Orange) */ 
+        button[type="submit"], 
+        button.btn-primary { 
+            background-color: var(--accent-primary); 
+            color: white; 
+        } 
+
+        button[type="submit"]:hover, 
+        button.btn-primary:hover { 
+            background-color: var(--accent-hover); 
+            box-shadow: var(--shadow-md); 
+            transform: translateY(-2px); 
+        } 
+
+        button[type="submit"]:active, 
+        button.btn-primary:active { 
+            transform: translateY(0); 
+        } 
+
+        /* Secondary Button (Error/Danger) */ 
+        button.btn-secondary { 
+            background-color: var(--error-color); 
+            color: white; 
+        } 
+
+        button.btn-secondary:hover { 
+            background-color: #b91c1c; 
+            box-shadow: var(--shadow-md); 
+            transform: translateY(-2px); 
+        } 
+
+        /* Success Button */ 
+        button.btn-success { 
+            background-color: var(--success-color); 
+            color: white; 
+        } 
+
+        button.btn-success:hover { 
+            background-color: #047857; 
+            box-shadow: var(--shadow-md); 
+            transform: translateY(-2px); 
+        } 
+
+        /* ============================================ 
+           KPI CARDS 
+           ============================================ */ 
+        .cards { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: var(--spacing-lg); 
+            margin-bottom: var(--spacing-2xl); 
+        } 
+
+        .card { 
+            padding: var(--spacing-lg); 
+            border-radius: var(--radius-lg); 
+            background: var(--bg-card); 
+            box-shadow: var(--shadow-sm); 
+            text-align: center; 
+            transition: all 0.2s ease-in-out; 
+            border: 1px solid var(--border-light); 
+        } 
+
+        .card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: var(--shadow-md); 
+        } 
+
+        .card h3 { 
+            font-size: 13px; 
+            font-weight: 500; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+            margin-bottom: var(--spacing-md); 
+        } 
+
+        .card p { 
+            font-size: 32px; 
+            font-weight: 700; 
+            color: var(--accent-primary); 
+            margin: 0; 
+        } 
+
+        /* ============================================ 
+           GRAPH CONTAINERS 
+           ============================================ */ 
+        .graphs { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: var(--spacing-lg); 
+            margin-bottom: var(--spacing-2xl); 
+        } 
+
+        @media (max-width: 1200px) { 
+            .graphs { 
+                grid-template-columns: repeat(2, 1fr); 
+            } 
+        } 
+
+        @media (max-width: 768px) { 
+            .graphs { 
+                grid-template-columns: 1fr; 
+            } 
+        } 
+
+        .graph-box { 
+            background: var(--bg-card); 
+            padding: var(--spacing-lg); 
+            border-radius: var(--radius-lg); 
+            transition: all 0.2s ease-in-out; 
+            box-shadow: var(--shadow-sm); 
+            border: 1px solid var(--border-light); 
+        } 
+
+        .graph-box:hover { 
+            transform: translateY(-4px); 
+            box-shadow: var(--shadow-md); 
+        } 
+
+        .graph-box h3 { 
+            border-bottom: 1px solid var(--border-light); 
+            padding-bottom: var(--spacing-sm); 
+            margin: 0 0 var(--spacing-md) 0; 
+            font-size: 16px; 
+            font-weight: 600; 
+            color: var(--text-primary); 
+        } 
+
+        .graph-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid var(--border-light); 
+            padding-bottom: var(--spacing-sm); 
+            margin-bottom: var(--spacing-md); 
+        } 
+
+        .graph-header h3 { 
+            border: none; 
+            margin: 0; 
+            padding: 0; 
+            font-size: 16px; 
+        } 
+
+        .graph-desc { 
+            font-size: 12px; 
+            color: var(--text-muted); 
+            margin-top: var(--spacing-md); 
+            line-height: 1.5; 
+        } 
+
+        .placeholder { 
+            text-align: center; 
+            padding: var(--spacing-2xl); 
+            color: var(--text-muted); 
+            background: var(--bg-secondary); 
+            border-radius: var(--radius-md); 
+        } 
+
+        img { 
+            width: 100%; 
+            height: auto; 
+            border-radius: var(--radius-md); 
+            display: block; 
+            margin-bottom: var(--spacing-md); 
+        } 
+
+        /* ============================================ 
+           TABLE STYLES 
+           ============================================ */ 
+        table { 
+            width: 100%; 
+            margin-top: var(--spacing-2xl); 
+            border-collapse: collapse; 
+            background: var(--bg-card); 
+            box-shadow: var(--shadow-sm); 
+            border-radius: var(--radius-lg); 
+            overflow: hidden; 
+        } 
+
+        th, 
+        td { 
+            padding: var(--spacing-md); 
+            border-bottom: 1px solid var(--border-light); 
+            text-align: center; 
+            font-size: 14px; 
+        } 
+
+        th { 
+            background: var(--bg-secondary); 
+            color: var(--text-primary); 
+            cursor: pointer; 
+            font-weight: 600; 
+            user-select: none; 
+            transition: background-color 0.2s ease-in-out; 
+        } 
+
+        th:hover { 
+            background: #E8E8E8; 
+        } 
+
+        tr { 
+            transition: background-color 0.2s ease-in-out; 
+        } 
+
+        tbody tr:hover { 
+            background: var(--bg-primary); 
+        } 
+
+        /* Anomaly Row Highlighting */ 
+        tr.anomaly { 
+            background: var(--error-background); 
+        } 
+
+        tr.anomaly:hover { 
+            background: #FCD5D5; 
+        } 
+
+        tr.anomaly td:last-child { 
+            color: var(--error-color); 
+            font-weight: 600; 
+        } 
+
+        .table-empty-state { 
+            padding: var(--spacing-2xl) !important; 
+            text-align: center !important; 
+            color: var(--text-muted) !important; 
+            font-style: italic !important; 
+        } 
+
+        /* ============================================ 
+           SEARCH SUGGESTIONS DROPDOWN 
+           ============================================ */ 
+        #suggestions { 
+            background: var(--bg-card); 
+            border: 1px solid var(--border-light); 
+            position: absolute; 
+            z-index: 100; 
+            list-style: none; 
+            padding: 0; 
+            margin: var(--spacing-xs) 0 0 0; 
+            width: 100%; 
+            border-radius: var(--radius-md); 
+            box-shadow: var(--shadow-md); 
+            max-height: 300px; 
+            overflow-y: auto; 
+        } 
+
+        #suggestions li { 
+            padding: var(--spacing-md); 
+            cursor: pointer; 
+            color: var(--text-secondary); 
+            transition: all 0.2s ease-in-out; 
+            font-size: 14px; 
+            font-weight: 400; 
+        } 
+
+        #suggestions li:hover { 
+            background: var(--bg-secondary); 
+            color: var(--accent-primary); 
+        } 
+
+        /* ============================================ 
+           PAGINATION SECTION 
+           ============================================ */ 
+        .pagination-text { 
+            font-weight: 500; 
+            color: var(--text-secondary); 
+            margin: 0 var(--spacing-md); 
+        } 
+
+        .pagination-container { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: var(--spacing-sm); 
+            margin-top: var(--spacing-lg); 
+            flex-wrap: wrap; 
+        } 
+
+        .pagination-container a { 
+            padding: var(--spacing-sm) var(--spacing-md); 
+            background: var(--bg-secondary); 
+            color: var(--text-primary); 
+            text-decoration: none; 
+            border-radius: var(--radius-md); 
+            transition: all 0.2s ease-in-out; 
+            border: 1px solid var(--border-light); 
+            font-size: 14px; 
+            font-weight: 500; 
+            display: inline-block; 
+        } 
+
+        .pagination-container a:hover { 
+            background: var(--accent-primary); 
+            color: white; 
+            border-color: var(--accent-primary); 
+        } 
+
+        .table-header-section { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: var(--spacing-md); 
+            gap: var(--spacing-md); 
+        } 
+
+        .table-header-section p { 
+            font-size: 14px; 
+            margin: 0; 
+            color: var(--text-secondary); 
+        } 
+
+        .record-count { 
+            color: var(--text-primary); 
+            font-weight: 600; 
+        } 
+
+        .pagination-links a { 
+            padding: var(--spacing-sm) var(--spacing-md); 
+            background: var(--bg-secondary); 
+            color: var(--text-primary); 
+            text-decoration: none; 
+            border-radius: var(--radius-md); 
+            transition: all 0.2s ease-in-out; 
+            border: 1px solid var(--border-light); 
+            font-size: 14px; 
+            font-weight: 500; 
+        } 
+
+        .pagination-links a:hover { 
+            background: var(--accent-primary); 
+            color: white; 
+            border-color: var(--accent-primary); 
+        } 
+
+        /* ============================================ 
+           FOOTER 
+           ============================================ */ 
+        footer { 
+            text-align: center; 
+            padding: var(--spacing-lg); 
+            background: var(--bg-card); 
+            margin-top: var(--spacing-2xl); 
+            font-size: 12px; 
+            color: var(--text-muted); 
+            border-top: 1px solid var(--border-light); 
+        } 
+
+        /* ============================================ 
+           UTILITY & LAYOUT CLASSES 
+           ============================================ */ 
+        div[style*="display: flex; justify-content: space-between"] { 
+            display: flex !important; 
+            justify-content: space-between !important; 
+            align-items: center; 
+            margin-bottom: var(--spacing-md); 
+            gap: var(--spacing-md); 
+        } 
+
+        div[style*="display: flex; justify-content: space-between"] p { 
+            font-size: 14px; 
+            color: var(--text-secondary); 
+            margin: 0; 
+        } 
+
+        #graphSelector { 
+            font-size: 13px; 
+            padding: var(--spacing-sm) var(--spacing-md); 
+            border: 1px solid var(--border-light); 
+            background: var(--bg-card); 
+            color: var(--text-primary); 
+            border-radius: var(--radius-md); 
+            cursor: pointer; 
+            font-family: var(--font-family); 
+            font-weight: 400; 
+            transition: all 0.2s ease-in-out; 
+        } 
+
+        #graphSelector:focus { 
+            outline: none; 
+            border-color: var(--accent-primary); 
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); 
+        } 
+
+        #graphSelector:hover { 
+            border-color: var(--accent-primary); 
+        } 
+
+        ul { 
+            color: var(--text-secondary); 
+            font-weight: 400; 
+            line-height: 1.6; 
+        } 
+
+        ul li { 
+            margin-bottom: var(--spacing-sm); 
+        } 
+
+        /* ============================================ 
+           RESPONSIVE DESIGN 
+           ============================================ */ 
+        @media (max-width: 768px) { 
+            .container { 
+                padding: var(--spacing-lg) var(--spacing-md); 
+            } 
+
+            .header-container { 
+                padding: var(--spacing-lg) var(--spacing-md); 
+            } 
+
+            .main-title { 
+                font-size: 36px; 
+            } 
+
+            .sub-title { 
+                font-size: 18px; 
+            } 
+
+            form { 
+                flex-direction: column; 
+            } 
+
+            form input[type="text"], 
+            form select, 
+            form input[type="date"] { 
+                width: 100%; 
+            } 
+
+            .cards { 
+                grid-template-columns: repeat(2, 1fr); 
+            } 
+
+            .graphs { 
+                grid-template-columns: 1fr; 
+            } 
+
+            table { 
+                font-size: 12px; 
+            } 
+
+            th, td { 
+                padding: var(--spacing-sm); 
+            } 
+        } 
+
+        @media (max-width: 480px) { 
+            .main-title { 
+                font-size: 28px; 
+            } 
+
+            .cards { 
+                grid-template-columns: 1fr; 
+            } 
+
+            .card h3 { 
+                font-size: 12px; 
+            } 
+
+            .card p { 
+                font-size: 24px; 
+            } 
+
+            h1, h2, h3 { 
+                word-break: break-word; 
+            } 
+        } 
+
+        /* ============================================ 
+           ACCESSIBILITY & FOCUS STATES 
+           ============================================ */ 
+        button:focus, 
+        select:focus, 
+        input:focus, 
+        a:focus { 
+            outline: 2px solid var(--accent-primary); 
+            outline-offset: 2px; 
+        } 
+
+        /* DISABLE DEFAULT DARK MODE CLASS */ 
+        .dark-mode { 
+            display: none !important; 
+        } 
+
+        .light-mode { 
+            background-color: var(--bg-primary); 
+            color: var(--text-primary); 
+        } 
+    </style> 
+</head> 
+
+<body class="light-mode"> 
+
+    <div class="header-container"> 
+        <button type="button" onclick="toggleTheme()" class="btn-theme-toggle">Settings</button> 
+        <div class="header-content"> 
+            <h1 class="main-title">Fleet Fuel Analytics</h1> 
+            <h2 class="sub-title">A Travel Operations Intelligence System</h2> 
+            <p class="tagline"> 
+                Monitoring vehicle movement, fuel efficiency, route behavior, and operational anomalies across travel services 
+            </p> 
+            <div class="meta-info"> 
+                <span>Dataset Size: {{ page_obj.paginator.count }} records</span> 
+                <span>Last updated: Live simulation</span> 
+            </div> 
+        </div> 
+    </div> 
+    <div class="container"> 
+
+        <!-- KPI --> 
+        <div class="cards"> 
+            <div class="card"> 
+                <h3>Total Fuel Consumed (Litres)</h3> 
+                <p>{{ total_fuel }}</p> 
+            </div> 
+
+            <div class="card"> 
+                <h3>Total Cost (₹) </h3> 
+                <p>{{ total_cost }}</p> 
+            </div> 
+
+            <div class="card"> 
+                <h3>Avg Mileage (km/L)</h3> 
+                <p>{{ avg_mileage }}</p> 
+            </div> 
+
+            <div class="card"> 
+                <h3>Anomalies Detected</h3> 
+                <p>{{ anomaly_count }}</p> 
+            </div> 
+        </div> 
+
+        <!-- FILTERS --> 
+        <form method="GET"> 
+            <select name="size"> 
+                <option value="10" {% if request.GET.size == "10" %}selected{% endif %}>10</option> 
+                <option value="25" {% if request.GET.size == "25" or not request.GET.size %}selected{% endif %}>25</option> 
+                <option value="50" {% if request.GET.size == "50" %}selected{% endif %}>50</option> 
+            </select> 
+
+            <select name="vehicle_type"> 
+                <option value="">All Vehicle Types</option> 
+                {% for v in vehicle_types %} 
+                <option value="{{ v }}" {% if request.GET.vehicle_type == v %}selected{% endif %}>{{ v }}</option> 
+                {% endfor %} 
+            </select> 
+
+            <select name="fuel_type"> 
+                <option value="">All Fuel Types</option> 
+                {% for f in fuel_types %} 
+                <option value="{{ f }}" {% if request.GET.fuel_type == f %}selected{% endif %}>{{ f }}</option> 
+                {% endfor %} 
+            </select> 
+
+            <input type="date" name="start_date" value="{{ request.GET.start_date }}"> 
+            <input type="date" name="end_date" value="{{ request.GET.end_date }}"> 
+
+            <div style="position: relative;"> 
+                <input type="text" id="searchBox" name="search" placeholder="Search Vehicle ID" value="{{ request.GET.search }}" autocomplete="off"> 
+                <ul id="suggestions"></ul> 
+            </div> 
+             
+            <button type="submit">Apply</button> 
+            <a href="/"> 
+                <button type="button" class="btn-secondary">Clear Filters</button> 
+            </a> 
+        </form> 
+
+        <!-- GRAPHS --> 
+        <div class="graphs"> 
+
+            <div class="graph-box"> 
+                <div class="graph-header"> 
+                    <h3>Interactive Explorer</h3> 
+                    <select id="graphSelector" onchange="changeGraph()"> 
+                        <option value="fuel_type">Fuel Type</option> 
+                        <option value="cost">Fuel Cost</option> 
+                        <option value="anomaly">Anomalies</option> 
+                    </select> 
+                </div> 
+                {% if graph6 %} 
+                <img id="mainGraph" src="data:image/png;base64,{{ graph6 }}"> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Select a graph type from the dropdown to dynamically explore specific metrics.</p> 
+            </div> 
+
+            <div class="graph-box"> 
+                <h3>Top Fuel Consuming Vehicles</h3> 
+                {% if graph1 %} 
+                <img src="data:image/png;base64,{{ graph1 }}"> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Displays the top 10 individual vehicles with the highest overall fuel consumption.</p> 
+            </div> 
+
+            <div class="graph-box"> 
+                <h3>Vehicle Type</h3> 
+                {% if graph2 %} 
+                <img src="data:image/png;base64,{{ graph2 }}"> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Shows which vehicle categories contribute most to total fuel consumption.</p> 
+            </div> 
+
+            <div class="graph-box"> 
+                <h3>Fuel Consumption Trend Over Time</h3> 
+                {% if graph3 %} 
+                <img src="data:image/png;base64,{{ graph3 }}"> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Tracks daily fuel usage trends to spot operational peaks and overall trajectory.</p> 
+            </div> 
+
+            <div class="graph-box"> 
+                <h3>Anomalies</h3> 
+                {% if graph4 %} 
+                <a href="/graph/anomaly/"> 
+                    <img src="data:image/png;base64,{{ graph4 }}"> 
+                </a> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Breaks down detected irregularities like spikes or extreme usage for security review.</p> 
+            </div> 
+
+            <div class="graph-box"> 
+                <h3>Fuel Cost</h3> 
+                {% if graph5 %} 
+                <a href="/graph/cost/"> 
+                    <img src="data:image/png;base64,{{ graph5 }}"> 
+                </a> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Highlights financial impact by mapping total monetary cost onto vehicle categories.</p> 
+            </div> 
+
+            <div class="graph-box"> 
+                <h3>Fuel Type Distribution</h3> 
+                {% if graph6 %} 
+                <a href="/graph/fuel_type/"> 
+                    <img src="data:image/png;base64,{{ graph6 }}"> 
+                </a> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Visualizes the percentage breakdown of different fuel types consumed across the fleet.</p> 
+            </div> 
+            <div class="graph-box"> 
+                <h3>Top Fuel Consuming Routes</h3> 
+                {% if graph7 %} 
+                <img src="data:image/png;base64,{{ graph7 }}"> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Highlights routes with highest fuel usage, indicating potential geographic inefficiencies.</p> 
+            </div> 
+
+            <div class="graph-box"> 
+                <h3>Driver Fuel Consumption Analysis</h3> 
+                {% if graph8 %} 
+                <img src="data:image/png;base64,{{ graph8 }}"> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Identifies individual operators managing the most fuel volume during their shifts.</p> 
+            </div> 
+
+            <div class="graph-box"> 
+                <h3>Top Efficient Vehicles (Mileage)</h3> 
+                {% if graph9 %} 
+                <img src="data:image/png;base64,{{ graph9 }}"> 
+                {% else %} 
+                <div class="placeholder">Graph unavailable</div> 
+                {% endif %} 
+                <p class="graph-desc">Ranks vehicles by their average computed mileage efficiency dynamically evaluated.</p> 
+            </div> 
+
+            <div class="graph-box"> 
+                <h3>Key Insights</h3> 
+                <ul> 
+                    <li>⚡ Vehicle {{ top_vehicle }} has the highest fuel consumption in current selection.</li> 
+                    <li>Highest fuel usage observed in trucks operating long routes</li> 
+                    <li>Fuel cost spikes detected in certain vehicles (needs further investigation)</li> 
+                    <li>Diesel vehicles dominate fleet usage</li> 
+                    <li>Anomalies indicate possible inefficiencies or misuse</li> 
+                </ul> 
+            </div> 
+        </div> 
+
+        <!-- TABLE --> 
+        <div class="table-header-section"> 
+            <p>🔴 Highlighted rows indicate anomaly detection (fuel spikes or irregular usage). <br><span class="record-count">Showing {{ page_obj.paginator.count }} total records</span></p> 
+            <a href="/download/?size={{ request.GET.size }}&vehicle_type={{ request.GET.vehicle_type }}&fuel_type={{ request.GET.fuel_type }}&search={{ request.GET.search }}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}"> 
+                <button type="button" class="btn-success">Download Filtered Data</button> 
+            </a> 
+        </div> 
+        <table> 
+            <tr> 
+                <th onclick="sortTable(0)">Vehicle ID</th> 
+                <th onclick="sortTable(1)">Date</th> 
+                <th onclick="sortTable(2)">Type</th> 
+                <th onclick="sortTable(3)">Fuel Used</th> 
+                <th onclick="sortTable(4)">Cost</th> 
+                <th onclick="sortTable(5)">Anomaly</th> 
+            </tr> 
+
+            {% for row in page_obj %} 
+            <tr class="{% if row.anomaly_type|lower != 'normal operation' %}anomaly{% endif %}" title="Driver: {{ row.driver_name }} | Route: {{ row.route }} | Cost: ₹{{ row.fuel_cost }}"> 
+                <td>{{ row.vehicle_id }}</td> 
+                <td>{{ row.date }}</td> 
+                <td>{{ row.vehicle_type }}</td> 
+                <td>{{ row.fuel_used }}</td> 
+                <td>{{ row.fuel_cost }}</td> 
+                <td>{{ row.anomaly_type }}</td> 
+            </tr> 
+            {% empty %} 
+            <tr> 
+                <td colspan="6" class="table-empty-state">No records found for selected filters.</td> 
+            </tr> 
+            {% endfor %} 
+        </table> 
+
+        <div class="pagination-container"> 
+            {% if page_obj.has_previous %} 
+            <a href="?page=1&size={{ request.GET.size }}&vehicle_type={{ request.GET.vehicle_type }}&fuel_type={{ request.GET.fuel_type }}&search={{ request.GET.search }}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}">First</a> 
+            <a href="?page={{ page_obj.previous_page_number }}&size={{ request.GET.size }}&vehicle_type={{ request.GET.vehicle_type }}&fuel_type={{ request.GET.fuel_type }}&search={{ request.GET.search }}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}">Previous</a> 
+            {% endif %} 
+
+            <span class="pagination-text">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span> 
+
+            {% if page_obj.has_next %} 
+            <a href="?page={{ page_obj.next_page_number }}&size={{ request.GET.size }}&vehicle_type={{ request.GET.vehicle_type }}&fuel_type={{ request.GET.fuel_type }}&search={{ request.GET.search }}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}">Next</a> 
+            <a href="?page={{ page_obj.paginator.num_pages }}&size={{ request.GET.size }}&vehicle_type={{ request.GET.vehicle_type }}&fuel_type={{ request.GET.fuel_type }}&search={{ request.GET.search }}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}">Last</a> 
+            {% endif %} 
+        </div> 
+
+    </div> 
+
+    <footer> 
+        Developed as part of Travel Analytics Study | Simulated Dataset 
+    </footer> 
+
+    <script> 
+        function sortTable(n) { 
+            let table = document.querySelector("table"); 
+            let rows = Array.from(table.rows).slice(1); 
+            let asc = table.getAttribute("data-sort") !== "asc"; 
+
+            rows.sort((a, b) => { 
+                let x = a.cells[n].innerText.trim().toLowerCase(); 
+                let y = b.cells[n].innerText.trim().toLowerCase(); 
+
+                // check if numbers 
+                if (!isNaN(x) && !isNaN(y)) { 
+                    return asc ? x - y : y - x; 
+                } 
+
+                return asc ? x.localeCompare(y) : y.localeCompare(x); 
+            }); 
+
+            table.setAttribute("data-sort", asc ? "asc" : "desc"); 
+
+            rows.forEach(row => table.appendChild(row)); 
+        } 
+
+        function toggleTheme() { 
+            console.log("Dark mode is disabled for this light-focused design"); 
+        } 
+
+        // Initialize Light Theme Only 
+        document.body.classList.remove("dark-mode"); 
+        localStorage.setItem("theme", "light"); 
+
+        // Graph Switcher 
+        function changeGraph() { 
+            let val = document.getElementById("graphSelector").value; 
+            if(val) { 
+                window.location.href = `/graph/${val}/`; 
+            } 
+        } 
+
+        // Search Autocomplete 
+        const searchBox = document.getElementById("searchBox"); 
+        const suggestionBox = document.getElementById("suggestions"); 
+
+        if (searchBox && suggestionBox) { 
+            searchBox.addEventListener("input", async () => { 
+                let query = searchBox.value; 
+                if (!query) { 
+                    suggestionBox.innerHTML = ""; 
+                    return; 
+                } 
+
+                try { 
+                    let res = await fetch(`/search-suggestions/?q=${query}`); 
+                    let data = await res.json(); 
+
+                    suggestionBox.innerHTML = ""; 
+
+                    data.forEach(item => { 
+                        let li = document.createElement("li"); 
+                        li.textContent = item; 
+                        li.onclick = () => { 
+                            searchBox.value = item; 
+                            suggestionBox.innerHTML = ""; 
+                        }; 
+                        suggestionBox.appendChild(li); 
+                    }); 
+                } catch(e) { 
+                    console.error("Autocomplete fetch error: ", e); 
+                } 
+            }); 
+
+            document.addEventListener("click", (e) => { 
+                if (e.target !== searchBox && e.target !== suggestionBox) { 
+                    suggestionBox.innerHTML = ""; 
+                } 
+            }); 
+        } 
+    </script> 
+</body> 
+</html> 
